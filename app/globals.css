@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Akkurat";
+  src: url("/fonts/akkurat.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pebble-50: rgb(251, 253, 246);
+  --pebble-200: rgb(224, 229, 213);
+  --meadow-50: rgb(32, 59, 20);
+  --meadow-900: rgb(10, 29, 8);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-akkurat: "Akkurat", sans-serif;
+  --color-pebble-200: var(--pebble-200);
+  --color-pebble-50: var(--pebble-50);
+  --color-meadow-50: var(--meadow-50);
+  --color-meadow: color-mix(in oklab, var(--meadow-900) 50%, transparent);
+  --breakpoint-md: 900px;
+  --breakpoint-sm: 512px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-variant-caps {
+  font-variant-caps: all-small-caps;
 }
